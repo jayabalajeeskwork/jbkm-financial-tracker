@@ -11,6 +11,7 @@ const formatEntryDateForDisplay = (expenseDate) =>
 export default function ExpenseCategoryList({
   categoryGroups,
   onDeleteExpenseEntry,
+  canDeleteExpenses,
 }) {
   // Total entries in the selected month
   const totalEntries = categoryGroups.reduce(
@@ -31,14 +32,16 @@ export default function ExpenseCategoryList({
 
       {/* Overall entry count */}
       <div className="expense-category-list__summary">
-        <strong>Expense Categories{" "}<span>
-          {totalEntries}{" "}
-          {totalEntries === 1 ? "Entry" : "Entries"}
-        </span></strong>
-
-        
+        <strong>
+          Expense Categories{" "}
+          <span>
+            {totalEntries}{" "}
+            {totalEntries === 1 ? "Entry" : "Entries"}
+          </span>
+        </strong>
       </div>
-      <br/>
+
+      <br />
 
       {categoryGroups.map((categoryGroup) => (
         <details
@@ -47,7 +50,6 @@ export default function ExpenseCategoryList({
         >
           {/* Category heading */}
           <summary className="expense-category-list__header">
-
             <div className="expense-category-list__header-left">
               <strong className="expense-category-list__name">
                 {categoryGroup.categoryName}
@@ -72,12 +74,10 @@ export default function ExpenseCategoryList({
                 ▼
               </span>
             </div>
-
           </summary>
 
           {/* Dropdown entries */}
           <ul className="expense-category-list__entries">
-
             {categoryGroup.categoryEntries.map((expenseEntry) => (
               <li
                 className="expense-category-list__entry"
@@ -88,30 +88,30 @@ export default function ExpenseCategoryList({
                 </span>
 
                 <span className="expense-category-list__entry-right">
-
                   <span className="expense-category-list__amount">
                     {formatAmountAsCurrency(expenseEntry.amount)}
                   </span>
 
-                  <button
-                    className="expense-category-list__delete-button"
-                    aria-label={`Delete ${categoryGroup.categoryName} expense`}
-                    onClick={() =>
-                      onDeleteExpenseEntry(expenseEntry.expenseEntryId)
-                    }
-                  >
-                    ✕
-                  </button>
-
+                  {/* Show Delete only for current and previous months */}
+                  {canDeleteExpenses && (
+                    <button
+                      className="expense-category-list__delete-button"
+                      aria-label={`Delete ${categoryGroup.categoryName} expense`}
+                      onClick={() =>
+                        onDeleteExpenseEntry(
+                          expenseEntry.expenseEntryId
+                        )
+                      }
+                    >
+                      ✕
+                    </button>
+                  )}
                 </span>
               </li>
             ))}
-
           </ul>
-
         </details>
       ))}
-
     </div>
   );
 }
