@@ -1,4 +1,6 @@
+
 import { useEffect, useState } from "react";
+
 import {
   addExpenseEntryToFirestore,
   deleteExpenseEntryFromFirestore,
@@ -7,20 +9,35 @@ import {
 } from "../services/expenseFirestoreService";
 
 export const useMonthlyExpenses = (userId, selectedMonthKey) => {
-  const [expenseEntriesForSelectedMonth, setExpenseEntriesForSelectedMonth] = useState([]);
+
+  const [expenseEntriesForSelectedMonth, setExpenseEntriesForSelectedMonth] =
+    useState([]);
+
   const [isLoadingExpenses, setIsLoadingExpenses] = useState(true);
+
   const [expenseErrorMessage, setExpenseErrorMessage] = useState("");
-const [allExpenseEntries, setAllExpenseEntries] = useState([]);
+
+  const [allExpenseEntries, setAllExpenseEntries] = useState([]);
+
+
+  // Subscribe to selected month's expenses
   useEffect(() => {
+
+    if (!userId) return;
+
     setIsLoadingExpenses(true);
 
-    const unsubscribeFromExpenseEntries = subscribeToExpenseEntriesForMonth({
+    setExpenseErrorMessage("");
+
+    const unsubscribe = subscribeToExpenseEntriesForMonth({
       userId,
       monthKey: selectedMonthKey,
-      onExpenseEntriesChanged: (expenseEntries) => {
-        setExpenseEntriesForSelectedMonth(expenseEntries);
+
+      onExpenseEntriesChanged: (entries) => {
+        setExpenseEntriesForSelectedMonth(entries);
         setIsLoadingExpenses(false);
       },
+
       onLoadingError: (error) => {
         console.error(error);
         setExpenseErrorMessage("Could not load expenses");
@@ -28,69 +45,83 @@ const [allExpenseEntries, setAllExpenseEntries] = useState([]);
       },
     });
 
-    return unsubscribeFromExpenseEntries;
+    return unsubscribe;
+
   }, [userId, selectedMonthKey]);
 
-// All months
-useEffect(() => {
-  if (!userId) return;
 
-  return subscribeToAllExpenseEntriesForUser({
-    userId,
-    onExpenseEntriesChanged: setAllExpenseEntries,
-    onLoadingError: (error) => {
-      console.error(error);
-      setExpenseErrorMessage("Could not load all expenses");
-    },
-  });
-}, [userId]);
+  // Subscribe to all months' expenses
+  useEffect(() => {
 
-// Selected month
-useEffect(() => {
-  if (!userId) return;
+    if (!userId) return;
 
-  setIsLoadingExpenses(true);
+    const unsubscribe = subscribeToAllExpenseEntriesForUser({
+      userId,
 
-  return subscribeToExpenseEntriesForMonth({
-    userId,
-    monthKey: selectedMonthKey,
-    onExpenseEntriesChanged: (entries) => {
-      setExpenseEntriesForSelectedMonth(entries);
-      setIsLoadingExpenses(false);
-    },
-    onLoadingError: (error) => {
-      console.error(error);
-      setExpenseErrorMessage("Could not load expenses");
-      setIsLoadingExpenses(false);
-    },
-  });
-}, [userId, selectedMonthKey]);
+      onExpenseEntriesChanged: setAllExpenseEntries,
+
+      onLoadingError: (error) => {
+        console.error(error);
+        setExpenseErrorMessage("Could not load all expenses");
+      },
+    });
+
+    return unsubscribe;
+
+  }, [userId]);
+
+
+  // Add expense
   const addExpenseEntry = async (newExpenseDetails) => {
+
     try {
+
       setExpenseErrorMessage("");
-      await addExpenseEntryToFirestore({ userId, ...newExpenseDetails });
+
+      await addExpenseEntryToFirestore({
+        userId,
+        ...newExpenseDetails,
+      });
+
     } catch (error) {
+
       console.error(error);
+
       setExpenseErrorMessage("Could not save the expense. Try again.");
+
     }
   };
 
+
+  // Delete expense
   const deleteExpenseEntry = async (expenseEntryId) => {
+
     try {
+
       setExpenseErrorMessage("");
-      await deleteExpenseEntryFromFirestore({ userId, expenseEntryId });
+
+      await deleteExpenseEntryFromFirestore({
+        userId,
+        expenseEntryId,
+      });
+
     } catch (error) {
+
       console.error(error);
+
       setExpenseErrorMessage("Could not delete the expense. Try again.");
+
     }
   };
+
 
   return {
     expenseEntriesForSelectedMonth,
     isLoadingExpenses,
-     allExpenseEntries,
+    allExpenseEntries,
     expenseErrorMessage,
     addExpenseEntry,
     deleteExpenseEntry,
   };
+
 };
