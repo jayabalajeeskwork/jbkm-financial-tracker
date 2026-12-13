@@ -151,7 +151,7 @@ export default function LoginPage() {
           )}
         </div>
 
-        {/* PRICING */}
+        {/* PRICING
         <section className="pricing-section">
           <h2>Project Pricing & Services</h2>
           <p className="pricing-subtitle">
@@ -179,7 +179,7 @@ export default function LoginPage() {
             Note: Modifications pricing may vary by ₹500–₹1,000 depending on project duration,
             requirements and requested modifications.
           </p>
-        </section>
+        </section> */}
 
         {/* CONTACT */}
 <div className="contact-section">
