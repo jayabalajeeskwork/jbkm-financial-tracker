@@ -1,4 +1,3 @@
-// To add a module later: add one item here, create its page, and add its route in App.jsx
 export const navigationItems = [
   {
     navigationItemId: "dashboard",
@@ -18,7 +17,7 @@ export const navigationItems = [
     routePath: "/investments",
     iconSymbol: "📈",
   },
-    {
+  {
     navigationItemId: "stewardship",
     label: "Stewardship",
     routePath: "/stewardship",
@@ -31,33 +30,41 @@ export const navigationItems = [
     iconSymbol: "💵",
   },
   {
-  navigationItemId: "wallet",
-  label: "Wallet",
-  routePath: "/wallet",
-  iconSymbol: "👛",
-},
-{
-  navigationItemId: "reminders",
-  label: "Reminders",
-  routePath: "/reminders",
-  iconSymbol: "⏰",
-},
+    navigationItemId: "wallet",
+    label: "Wallet",
+    routePath: "/wallet",
+    iconSymbol: "👛",
+  },
   {
-  navigationItemId: "goals",
-  label: "Goals",
-  routePath: "/goals",
-  iconSymbol: "🎯",
-},
-{
-  navigationItemId: "item-cost-planner",
-  label: "Item Cost",
-  routePath: "/item-cost-planner",
-  iconSymbol: "🛒",
-},
-{
-  navigationItemId: "dictionary",
-  label: "Dictionary",
-  routePath: "/dictionary",
-  iconSymbol: "📖",
-},
+    navigationItemId: "reminders",
+    label: "Reminders",
+    routePath: "/reminders",
+    iconSymbol: "⏰",
+      visibleToEmails: [
+      "work.jayabalajeesk@gmail.com",
+    ],
+  },
+  {
+    navigationItemId: "goals",
+    label: "Goals",
+    routePath: "/goals",
+    iconSymbol: "🎯",
+  },
+  {
+    navigationItemId: "item-cost-planner",
+    label: "Item Cost",
+    routePath: "/item-cost-planner",
+    iconSymbol: "🛒",
+  },
+  {
+    navigationItemId: "dictionary",
+    label: "Dictionary",
+    routePath: "/dictionary",
+    iconSymbol: "📖",
+
+    // Only these emails can see Dictionary
+    visibleToEmails: [
+      "work.jayabalajeesk@gmail.com",
+    ],
+  },
 ];

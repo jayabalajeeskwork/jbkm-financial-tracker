@@ -5,7 +5,7 @@ import "../styles/AppLayout.css";
 export default function AppLayout({ loggedInUser, onLogout }) {
   return (
     <div className="app-layout">
-      <BottomNavigation />
+  <BottomNavigation userEmail={loggedInUser.email} />
 
       <div className="app-layout__main">
         <header className="app-layout__header">
