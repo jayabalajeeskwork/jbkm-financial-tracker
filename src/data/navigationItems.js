@@ -43,6 +43,7 @@ export const navigationItems = [
       visibleToEmails: [
       "work.jayabalajeesk@gmail.com",
     ],
+    
   },
   {
     navigationItemId: "goals",
