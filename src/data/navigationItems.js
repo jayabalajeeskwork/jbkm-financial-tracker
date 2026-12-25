@@ -48,7 +48,12 @@ export const navigationItems = [
   routePath: "/goals",
   iconSymbol: "🎯",
 },
-
+{
+  navigationItemId: "item-cost-planner",
+  label: "Item Cost",
+  routePath: "/item-cost-planner",
+  iconSymbol: "🛒",
+},
 {
   navigationItemId: "dictionary",
   label: "Dictionary",

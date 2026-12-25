@@ -24,6 +24,8 @@ import MyDictionaryPage from "./pages/MyDictionaryPage";
 
 import ReminderPage from "./pages/ReminderPage";
 
+import ItemCostPlannerPage from "./pages/ItemCostPlannerPage";
+
 export default function App() {
   const [loggedInUser, setLoggedInUser] = useState(null);
   const [isCheckingLoginStatus, setIsCheckingLoginStatus] = useState(true);
@@ -126,6 +128,11 @@ export default function App() {
           path="/reminders"
           element={<ReminderPage userId={loggedInUser.userId} />}
         />
+
+        <Route
+  path="/item-cost-planner"
+  element={<ItemCostPlannerPage userId={loggedInUser.userId} />}
+/>
 
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
